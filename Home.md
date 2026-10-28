@@ -11,6 +11,7 @@ It is built for one printer and one household. It talks to the services that are
 - [How it works](How-it-works): the parts, and how data flows between them.
 - [Costs](Costs): how the filament and electricity cost of a print are worked out.
 - [Spools and NFC tags](Spools-and-NFC): spools, and finding one by scanning a tag.
+- [MCP server](MCP): use Hoard from an MCP client, with tokens and scopes.
 - [Development](Development): setting up, testing, the pixel comparison with the design, and releases.
 
 ## Screens

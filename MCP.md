@@ -1,0 +1,44 @@
+# MCP server
+
+Hoard is an MCP server at `/mcp`. Any client that speaks the Model Context Protocol can then use what the app can do: read the printer and the history, manage spools and projects, and control the printer and the power. It is off until you register a client.
+
+## Register a client
+
+Every client has a name, a scope and its own token. The token is shown once; Hoard keeps only its hash.
+
+```
+uv run python -m app.mcp.new_token claude control
+```
+
+The command prints the token (give it to the client) and an entry `name:scope:hash`. Put the entry in `MCP_CLIENTS` in `.env`, or in the key `MCP_CLIENTS` of the cluster secret `hoard-secrets`, and restart. Several entries are separated by commas. **Removing an entry revokes that client.**
+
+| Scope | May |
+|---|---|
+| `read` | everything that reads: status, history, spools, projects, files, temperatures, prices |
+| `control` | also change things: pause, resume, start a print, power on, switches on and off, create and update spools and projects |
+| `admin` | also delete: spools, projects, files, links, photos |
+
+A tool that is above the scope of a client is not listed for it, and a call is refused.
+
+## What the tools are
+
+There is one tool for every operation of the API (41 at the time of writing), made from its OpenAPI description, so a new route becomes a tool without more work. Not offered: streams and binary files (the event stream, the webcam stream and snapshot, thumbnails, downloads) and uploads.
+
+Tools that cancel a print, stop the printer, restart the firmware, cut power or delete need the argument `confirm: true`. Without it nothing happens and the client is told why, so the client has to say what will happen before it goes ahead.
+
+## Connect a client
+
+For example, with the `claude` command line client:
+
+```
+claude mcp add --transport http hoard https://<your host>/mcp --header "Authorization: Bearer <token>"
+```
+
+Not run here with a real deployment: this was checked against a local copy of the app by sending the MCP messages (`initialize`, `tools/list`, `tools/call`) with curl.
+
+## Safety
+
+- Without a valid bearer token the endpoint answers 401. Requests that carry an `Origin` header (a web page) are refused, also with a token.
+- Every call is logged as `client`, `tool` and `outcome`, without its arguments.
+- OAuth sign-in is not built. Clients that can only sign in through OAuth cannot connect yet; clients that take a header work with a token.
+- Put the endpoint behind your login or VPN as well if the app is reachable from the internet; a token is the only protection of `/mcp`.

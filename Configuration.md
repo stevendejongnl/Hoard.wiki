@@ -22,6 +22,7 @@ Settings come from environment variables, or from a `.env` file next to the app.
 | `UPLOADS_DIR` | `uploads` next to the database | Where uploaded project files go. By default it sits beside `DATABASE_PATH`, so it is on the same volume (`/data/uploads`) |
 | `REDIS_URL` | `redis://localhost:6379` | Redis, which caches the lists |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | empty | The key pair for web push; without it the bell stays hidden |
+| `MCP_CLIENTS` | empty | The clients of the [MCP server](MCP), as `name:scope:hash` entries separated by commas; empty means nobody can connect |
 | `VAPID_SUBJECT` | `mailto:admin@example.com` | A `mailto:` address you own, sent to the push service |
 
 Keep tokens in `.env` or in a secret, never in the repository.
