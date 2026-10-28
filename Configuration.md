@@ -8,6 +8,10 @@ Settings come from environment variables, or from a `.env` file next to the app.
 | `MOONRAKER_WS` | `ws://localhost:7125/websocket` | Moonraker's WebSocket address |
 | `HA_URL` | `http://localhost:8123` | Home Assistant |
 | `HA_TOKEN` | empty | A long-lived access token of Home Assistant |
+| `HA_POWER_SENSOR` | `sensor.3d_printer_power` | The sensor with the power the printer draws (W) |
+| `HA_PRICE_SENSOR` | `sensor.electricity_price_all_in` | The sensor with the price per kWh, all in |
+| `HA_POWER_SWITCH` | `switch.3d_printer` | The switch that powers the printer |
+| `HA_ENERGY_SENSORS` | `sensor.3d_printer_energy` | Energy sensors in kWh, comma separated, oldest first |
 | `INFLUXDB_URL` | `http://localhost:8086` | InfluxDB |
 | `INFLUXDB_TOKEN` | empty | An InfluxDB token that can read and write the bucket |
 | `INFLUXDB_ORG` | `my-org` | The organisation |
@@ -23,19 +27,20 @@ Keep tokens in `.env` or in a secret, never in the repository.
 
 ## What Hoard reads from Home Assistant
 
-Some entity names are fixed in the code, so your Home Assistant needs entities with these names:
+The names of the Home Assistant entities are settings (`HA_POWER_SENSOR`, `HA_PRICE_SENSOR`, `HA_POWER_SWITCH`, `HA_ENERGY_SENSORS`), so you map them to what your setup calls them. The defaults are the names the author uses.
 
-| Entity | Used for |
+| Setting | Used for |
 |---|---|
-| `sensor.3d_printer_power` | the power the printer draws |
-| `sensor.electricity_price_all_in` | the price per kWh, all in |
-| `switch.3d_printer` | the printer's power on and off |
+| `HA_POWER_SENSOR` | the power the printer draws: shown live, and averaged over a print |
+| `HA_PRICE_SENSOR` | the price per kWh: shown live, recorded, and used for the cost of a print |
+| `HA_POWER_SWITCH` | the printer's power on and off |
+| `HA_ENERGY_SENSORS` | the energy a print used, from Home Assistant's long-term statistics |
 
-The history of the energy used also reads older sensor names from the author's setup (`sensor.3dprinter_consumption`, `sensor.3d_printer_summation_delivered`, `sensor.3d_printer_energy`); they only matter for prints from those periods.
+`HA_ENERGY_SENSORS` takes several sensors, separated by commas and oldest first. A plug that was replaced or renamed keeps its old sensor in the list: for a print, Hoard uses the first sensor that has data around the print's start and end. A sensor must be a total energy counter that increases (kWh) with long-term statistics enabled.
 
 ## Electricity prices
 
-The prices of earlier hours are backfilled from Nord Pool for the Netherlands (the NL bidding zone), and stored in InfluxDB as `electricity_price`. The all-in price is the spot price plus a fixed charge, times the VAT, as in `app/nordpool.py`. Another country or contract needs a change there.
+Hoard reads the price from `HA_PRICE_SENSOR` and writes it to InfluxDB as `electricity_price` every half hour. The cost of a print uses the price of its own hours from InfluxDB, and falls back to the sensor's history in Home Assistant. Any tariff works, as long as the sensor shows the all-in price per kWh. Earlier versions fetched past prices from Nord Pool; that is gone, so prices before the first recording are not filled in.
 
 ## Web push
 
