@@ -1,0 +1,49 @@
+# Development
+
+## Set up
+
+You need Python 3.12 or newer with [`uv`](https://docs.astral.sh/uv/) and Node.js 20 or newer.
+
+```bash
+uv sync --group dev
+cd frontend && npm install
+```
+
+Run the backend and the frontend in two terminals. The frontend's dev server proxies `/api` and `/stream` to port 8766:
+
+```bash
+uv run uvicorn app.main:app --reload --port 8766
+cd frontend && npm run dev
+```
+
+The backend needs the services of [Configuration](Configuration), or a `.env` that points at stand-ins.
+
+## Checks
+
+| Command | What |
+|---|---|
+| `uv run pytest` | backend tests |
+| `uv run ruff check` | backend lint, including complexity limits and naming |
+| `npm test` | frontend tests (Vitest, jsdom) |
+| `npm run lint` | ESLint, with no warnings allowed |
+| `npm run typecheck`, `npm run typecheck:tests` | TypeScript, for the code and for the tests |
+| `npm run build` | the production build into `static/` |
+| `npm run parity` | the pixel comparison below |
+
+The lint limits are depth 2, one level of nested callbacks and 30 lines per function in the frontend, and a complexity of 23, 66 statements and 22 branches in the backend. They only go down. Pre-commit runs ruff, mypy, Prettier, the typecheck and ESLint.
+
+## How code is written
+
+Test first: a commit with a failing test, then the commit that makes it pass. Dependencies are injected, so a test passes in a fake instead of patching a global. Names are whole words. Functions are short and flat, and return what their name says.
+
+## The pixel comparison
+
+`npm run parity` starts a mock backend with sample data and the dev server, screenshots every screen at the design's size (1360x860 for desktop, 390x844 for phone) under fixed conditions (clock, locale, time zone, fonts, no animation), and compares each with a reference image rendered from the design. A pixel differs when a colour channel is more than 24 apart, and a screen passes only when no pixel differs. The outputs, with the differing pixels in red, are in `frontend/parity/output/`.
+
+The sample data is in `frontend/parity/fixture_data.py`. The same data makes the screenshots of the README: `python3 -m frontend.parity.take_screenshots`.
+
+It needs Python 3 with Playwright (and its Chromium) and Pillow. `frontend/parity/README.md` has the details.
+
+## Releases
+
+Commits to `main` follow [Conventional Commits](https://www.conventionalcommits.org/): `feat` makes a minor version, `fix`, `perf`, `refactor` and `revert` a patch, and a breaking change a major one; `docs`, `style`, `test` and `chore` make none. The Release workflow checks the code, semantic-release writes the version and the changelog, and Build & Deploy builds the image and restarts the deployment.

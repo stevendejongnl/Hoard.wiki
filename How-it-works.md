@@ -1,0 +1,34 @@
+# How it works
+
+Hoard is one FastAPI process that serves the built frontend, a JSON API and a stream of events. It keeps its own data in SQLite and its measurements in InfluxDB.
+
+```
+Moonraker ──WebSocket──▶ ┐
+Home Assistant ──poll──▶ ├─ backend ──/stream (server-sent events)──▶ browser
+Raspberry Pi stats ─────▶ ┘      │                                      ▲
+                                 ├── SQLite   (spools, projects, files, links, prints)
+                                 ├── InfluxDB (power, prices, print costs)
+                                 ├── Redis    (caches the lists)
+                                 └── /api     (JSON)  ─────────────────┘
+```
+
+## The backend (`app/`)
+
+- `moonraker.py` keeps a WebSocket to Moonraker and calls its HTTP API (files, metadata, camera, control).
+- `sse.py` keeps the last known value of each kind of event (`temps`, `state`, `power`, Pi stats) and sends them to every browser on `/stream`. A new browser first gets the last values, so the screen is filled at once. It polls Home Assistant for the power and Moonraker for the load of the Raspberry Pi.
+- `recorder.py` listens for Moonraker's history changes. When a print ends, it works out the cost (see [Costs](Costs)), writes it to InfluxDB, keeps the totals of the projects that hold the print up to date, and takes a camera snapshot. On start it reconciles every print that has no cost yet, and repeats a quick check every five minutes, to catch a WebSocket drop at the moment a print ended.
+- `routes/` holds the API: control, files, history, spools, projects, prints and photos, predict, search, push, webcams and temperatures.
+- `db.py` is SQLite through `aiosqlite`, and creates or extends the tables at start. `cache.py` caches lists in Redis.
+- `gcode_meta.py`, `gcode_thumbnail.py` and `thumbnail.py` read the slicer's metadata and thumbnails from a G-code file, and render a thumbnail from an STL.
+- `enrichment.py` fetches a title, description and image for a project link.
+- `push_client.py` sends web push.
+
+The temperature chart of the dashboard reads `/api/temperatures/history`, which comes from Moonraker's own temperature store, so the chart is filled at once after a restart.
+
+## The frontend (`frontend/`)
+
+Lit web components that render into the light DOM, so one set of global styles (`src/styles/`) serves everything. `src/api.ts` has the calls, `server-sent-events-client.ts` the stream, `router.ts` the page routes, and `src/pages/` one component per screen, built from components in `src/components/`.
+
+Components take what they depend on (the API functions, the clock, the dialogs, the NFC reader) as properties, with the real implementation as the default. That is how the tests fake them without patching globals.
+
+The design is described by boards, and a comparison renders every screen with sample data and checks it against the boards pixel by pixel; see [Development](Development).
