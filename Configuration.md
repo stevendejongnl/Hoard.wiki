@@ -11,6 +11,7 @@ Settings come from environment variables, or from a `.env` file next to the app.
 | `HA_POWER_SENSOR` | `sensor.3d_printer_power` | The sensor with the power the printer draws (W) |
 | `HA_PRICE_SENSOR` | `sensor.electricity_price_all_in` | The sensor with the price per kWh, all in |
 | `HA_POWER_SWITCH` | `switch.3d_printer` | The switch that powers the printer |
+| `HA_SWITCHES` | none | More switches to control from the dashboard, as `Label=entity` pairs separated by commas |
 | `HA_ENERGY_SENSORS` | `sensor.3d_printer_energy` | Energy sensors in kWh, comma separated, oldest first |
 | `INFLUXDB_URL` | `http://localhost:8086` | InfluxDB |
 | `INFLUXDB_TOKEN` | empty | An InfluxDB token that can read and write the bucket |
@@ -35,6 +36,16 @@ The names of the Home Assistant entities are settings (`HA_POWER_SENSOR`, `HA_PR
 | `HA_PRICE_SENSOR` | the price per kWh: shown live, recorded, and used for the cost of a print |
 | `HA_POWER_SWITCH` | the printer's power on and off |
 | `HA_ENERGY_SENSORS` | the energy a print used, from Home Assistant's long-term statistics |
+
+### More switches
+
+`HA_SWITCHES` adds switches to the Power & energy section of the dashboard, next to the printer's own. Each is a `Label=entity` pair, and pairs are separated by commas:
+
+```
+HA_SWITCHES=Power strip=switch.main_power_strip,Raspberry Pi=switch.pi_outlet,Filament dryer=switch.dryer_outlet
+```
+
+The entity can be any switch, light or input_boolean: Hoard turns it on and off through Home Assistant's `homeassistant.turn_on` and `turn_off`. The label is what the dashboard shows, and it also becomes the key in the API (`/api/control/switches/<key>/on`), in lowercase with dashes. A switch that Home Assistant cannot reach is shown disabled. Turning a switch off asks first, and warns when a print is running, because cutting the Raspberry Pi or the power strip during a print ruins it. The switches show on the desktop dashboard; the phone layout has no power section.
 
 `HA_ENERGY_SENSORS` takes several sensors, separated by commas and oldest first. A plug that was replaced or renamed keeps its old sensor in the list: for a print, Hoard uses the first sensor that has data around the print's start and end. A sensor must be a total energy counter that increases (kWh) with long-term statistics enabled.
 
