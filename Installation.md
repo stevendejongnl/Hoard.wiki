@@ -11,15 +11,15 @@ cp .env.example .env     # fill in the addresses and tokens
 docker compose up --build
 ```
 
-`docker-compose.yml` starts the app and a Redis, and keeps the database in the `printer-data` volume at `/data/printer.db`. Open http://localhost:8765.
+`docker-compose.yml` starts the app and a Redis, and keeps the database in the `hoard-data` volume at `/data/hoard.db`. Open http://localhost:8765.
 
-The release workflow publishes images as `ghcr.io/stevendejongnl/printer:<version>` and `:latest`, so you can also run that image with the same environment.
+The release workflow publishes images as `ghcr.io/stevendejongnl/hoard:<version>` and `:latest`, so you can also run that image with the same environment.
 
 ## Kubernetes
 
-The `k8s/` folder has the manifests the author deploys with: a namespace, a volume and claim for the data, a Redis, the deployment, the service and an ingress.
+The `k8s/` folder has the manifests the author deploys with: a namespace `hoard`, a volume `hoard-data-pv` (a directory on one node) and its claim `hoard-data`, a Redis, the deployment, the service and an ingress, all called `hoard`. The data volume holds the database (`hoard.db`), the photos and the uploaded project files (`/data/uploads`).
 
-- The deployment reads its settings from a secret named `printer-secrets` (keys: `MOONRAKER_URL`, `MOONRAKER_WS`, `HA_URL`, `HA_TOKEN`, `INFLUXDB_URL`, `INFLUXDB_TOKEN`, `INFLUXDB_ORG`, `INFLUXDB_BUCKET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`). Create it with your values.
+- The deployment reads its settings from a secret named `hoard-secrets` (keys: `MOONRAKER_URL`, `MOONRAKER_WS`, `HA_URL`, `HA_TOKEN`, `INFLUXDB_URL`, `INFLUXDB_TOKEN`, `INFLUXDB_ORG`, `INFLUXDB_BUCKET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`). Create it with your values.
 - The ingress host is the author's; change it.
 - The live view and the push stream are server-sent events. The ingress annotations switch proxy buffering off and raise the timeouts to an hour; keep them if you use another ingress controller's equivalents, or the stream will stall.
 - The upload limit is 100 MB, set on the ingress.

@@ -12,9 +12,9 @@ Settings come from environment variables, or from a `.env` file next to the app.
 | `INFLUXDB_TOKEN` | empty | An InfluxDB token that can read and write the bucket |
 | `INFLUXDB_ORG` | `my-org` | The organisation |
 | `INFLUXDB_BUCKET` | `home` | The bucket that holds power, prices and print costs |
-| `DATABASE_PATH` | `/data/printer.db` | The SQLite file |
+| `DATABASE_PATH` | `/data/hoard.db` | The SQLite file |
 | `STATIC_DIR` | `static` | The built frontend (the image sets it) |
-| `UPLOADS_DIR` | `./uploads` | Where uploaded project files and photos go |
+| `UPLOADS_DIR` | `uploads` next to the database | Where uploaded project files go. By default it sits beside `DATABASE_PATH`, so it is on the same volume (`/data/uploads`) |
 | `REDIS_URL` | `redis://localhost:6379` | Redis, which caches the lists |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | empty | The key pair for web push; without it the bell stays hidden |
 | `VAPID_SUBJECT` | `mailto:admin@example.com` | A `mailto:` address you own, sent to the push service |
