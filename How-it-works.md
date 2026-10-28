@@ -20,6 +20,7 @@ Raspberry Pi stats ─────▶ ┘      │                              
 - `routes/` holds the API: control, files, history, spools, projects, prints and photos, predict, search, push, webcams and temperatures.
 - `db.py` is SQLite through `aiosqlite`, and creates or extends the tables at start. `cache.py` caches lists in Redis.
 - `mjpeg_relay.py` relays a camera's live stream to the browser as whole frames. It cuts the stream into frames by their `Content-Length` and sends a slow client only the newest complete frame, so a slow link gives fewer frames and not half a picture. A camera that sends frames without `Content-Length` does not work through it. Checked against the printer's mjpg-streamer; not yet measured over the full chain to a browser.
+- In the browser, the camera panel keeps the newest good frame in a canvas under the stream. While the stream is black, has not changed for two seconds, or has failed, it shows that frame. It loads the stream again by itself: after an error with a delay of 1 to 10 seconds, after 8 seconds without a new frame, and at once when the page becomes visible again. Black means every sampled pixel is almost black, so a dark but not black scene still counts as live. Tested with the real camera frames and in Chromium with black frames; not yet tried on a phone.
 - `gcode_meta.py`, `gcode_thumbnail.py` and `thumbnail.py` read the slicer's metadata and thumbnails from a G-code file, and render a thumbnail from an STL.
 - `enrichment.py` fetches a title, description and image for a project link.
 - `push_client.py` sends web push.
