@@ -29,6 +29,7 @@ The backend needs the services of [Configuration](Configuration), or a `.env` th
 | `npm run typecheck`, `npm run typecheck:tests` | TypeScript, for the code and for the tests |
 | `npm run build` | the production build into `static/` |
 | `npm run parity` | the pixel comparison below |
+| `npm run parity:targets` | checks that every button and link on the phone screens can be hit within 44 px of its center |
 
 The lint limits are depth 2, one level of nested callbacks and 30 lines per function in the frontend, and a complexity of 23, 66 statements and 22 branches in the backend. They only go down. Pre-commit runs ruff, mypy, Prettier, the typecheck and ESLint.
 
