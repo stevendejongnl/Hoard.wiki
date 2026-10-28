@@ -6,6 +6,8 @@ A spool has a brand, a material, a colour (with a hex value), the initial and th
 
 On the spools screen, select a spool to edit it. **Add spool** starts an empty form. On a phone the form is a sheet. A spool that has prints cannot be deleted.
 
+The form asks for the **total price** of the spool and shows the price per gram next to it, calculated as the total price divided by the initial weight. For example, 15.07 euro and 1000 g give 0.01507 per gram. Only the price per gram is stored. When you edit a spool, the total price shown is its price per gram times its initial weight. If you change the initial weight, the total price stays and the price per gram is calculated again.
+
 ## NFC tags
 
 A spool can be linked to an NFC tag, so scanning the tag finds the spool. A tag that carries the data of a spool can also start a new one.

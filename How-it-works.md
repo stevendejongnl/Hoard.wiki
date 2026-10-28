@@ -19,6 +19,7 @@ Raspberry Pi stats ─────▶ ┘      │                              
 - `recorder.py` listens for Moonraker's history changes. When a print ends, it works out the cost (see [Costs](Costs)), writes it to InfluxDB, keeps the totals of the projects that hold the print up to date, and takes a camera snapshot. On start it reconciles every print that has no cost yet, and repeats a quick check every five minutes, to catch a WebSocket drop at the moment a print ended.
 - `routes/` holds the API: control, files, history, spools, projects, prints and photos, predict, search, push, webcams and temperatures.
 - `db.py` is SQLite through `aiosqlite`, and creates or extends the tables at start. `cache.py` caches lists in Redis.
+- `mjpeg_relay.py` relays a camera's live stream to the browser as whole frames. It cuts the stream into frames by their `Content-Length` and sends a slow client only the newest complete frame, so a slow link gives fewer frames and not half a picture. A camera that sends frames without `Content-Length` does not work through it. Checked against the printer's mjpg-streamer; not yet measured over the full chain to a browser.
 - `gcode_meta.py`, `gcode_thumbnail.py` and `thumbnail.py` read the slicer's metadata and thumbnails from a G-code file, and render a thumbnail from an STL.
 - `enrichment.py` fetches a title, description and image for a project link.
 - `push_client.py` sends web push.

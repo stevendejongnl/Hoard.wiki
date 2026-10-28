@@ -20,7 +20,7 @@ It is built for one printer and one household. It talks to the services that are
 |---|---|
 | Dashboard | The running print, the temperatures and their chart, the camera, the recent prints and spools, and the cost predictor |
 | History | Every print, with filters, its details, its costs and its photos |
-| Projects | Notes, links, files and prints that belong together, with their totals |
+| Projects | Notes, links, files and prints that belong together, with their totals. A linked G-code file has a Print button that asks for confirmation before it starts the print |
 | Spools | The filament you own, what is left, and which spool is in use |
 
 The search (press `/`) finds prints, projects and spools. The bell in the top bar turns print notifications on or off, where the browser can do web push.
