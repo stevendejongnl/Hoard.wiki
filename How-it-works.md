@@ -15,7 +15,7 @@ Raspberry Pi stats ─────▶ ┘      │                              
 ## The backend (`app/`)
 
 - `moonraker.py` keeps a WebSocket to Moonraker and calls its HTTP API (files, metadata, camera, control).
-- `sse.py` keeps the last known value of each kind of event (`temps`, `state`, `power`, Pi stats) and sends them to every browser on `/stream`. A new browser first gets the last values, so the screen is filled at once. It polls Home Assistant for the power and Moonraker for the load of the Raspberry Pi.
+- `server_sent_events.py` keeps the last known value of each kind of event (`temps`, `state`, `power`, Pi stats) and sends them to every browser on `/stream`. A new browser first gets the last values, so the screen is filled at once. It polls Home Assistant for the power and Moonraker for the load of the Raspberry Pi.
 - `recorder.py` listens for Moonraker's history changes. When a print ends, it works out the cost (see [Costs](Costs)), writes it to InfluxDB, keeps the totals of the projects that hold the print up to date, and takes a camera snapshot. On start it reconciles every print that has no cost yet, and repeats a quick check every five minutes, to catch a WebSocket drop at the moment a print ended.
 - `routes/` holds the API: control, files, history, spools, projects, prints and photos, predict, search, push, webcams and temperatures.
 - `db.py` is SQLite through `aiosqlite`, and creates or extends the tables at start. `cache.py` caches lists in Redis.
