@@ -46,7 +46,7 @@ The names of the Home Assistant entities are settings (`HA_POWER_SENSOR`, `HA_PR
 HA_SWITCHES=Power strip=switch.main_power_strip,Raspberry Pi=switch.pi_outlet,Filament dryer=switch.dryer_outlet
 ```
 
-The entity can be any switch, light or input_boolean: Hoard turns it on and off through Home Assistant's `homeassistant.turn_on` and `turn_off`. The label is what the dashboard shows, and it also becomes the key in the API (`/api/control/switches/<key>/on`), in lowercase with dashes. A switch that Home Assistant cannot reach is shown disabled. Turning a switch off asks first, and warns when a print is running, because cutting the Raspberry Pi or the power strip during a print ruins it. The switches show on the desktop dashboard; the phone layout has no power section.
+The entity can be any switch, light or input_boolean: Hoard turns it on and off through Home Assistant's `homeassistant.turn_on` and `turn_off`. The label is what the dashboard shows, and it also becomes the key in the API (`/api/control/switches/<key>/on`), in lowercase with dashes. A switch that Home Assistant cannot reach is shown disabled. Turning a switch off asks first, and warns when a print is running (the printer power switch does the same), because cutting the Raspberry Pi or the power strip during a print ruins it. The switches show on the desktop dashboard; the phone layout has no power section.
 
 `HA_ENERGY_SENSORS` takes several sensors, separated by commas and oldest first. A plug that was replaced or renamed keeps its old sensor in the list: for a print, Hoard uses the first sensor that has data around the print's start and end. A sensor must be a total energy counter that increases (kWh) with long-term statistics enabled.
 

@@ -41,6 +41,8 @@ Test first: a commit with a failing test, then the commit that makes it pass. De
 
 `npm run parity` starts a mock backend with sample data and the dev server, screenshots every screen at the design's size (1360x860 for desktop, 390x844 for phone) under fixed conditions (clock, locale, time zone, fonts, no animation), and compares each with a reference image rendered from the design. A pixel differs when a colour channel is more than 24 apart, and a screen passes only when no pixel differs. The outputs, with the differing pixels in red, are in `frontend/parity/output/`.
 
+The phone dashboard continues below the fold, so `frontend/parity/scrolled_screens.py` also compares it at fixed scroll positions. The tap target check covers those positions too.
+
 The sample data is in `frontend/parity/fixture_data.py`. The same data makes the screenshots of the README: `python3 -m frontend.parity.take_screenshots`.
 
 It needs Python 3 with Playwright (and its Chromium) and Pillow. `frontend/parity/README.md` has the details.
