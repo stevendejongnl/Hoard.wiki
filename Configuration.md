@@ -11,7 +11,7 @@ Settings come from environment variables, or from a `.env` file next to the app.
 | `HA_POWER_SENSOR` | `sensor.3d_printer_power` | The sensor with the power the printer draws (W) |
 | `HA_PRICE_SENSOR` | `sensor.electricity_price_all_in` | The sensor with the price per kWh, all in |
 | `HA_POWER_SWITCH` | `switch.3d_printer` | The switch that powers the printer |
-| `HA_SWITCHES` | none | More switches to control from the dashboard, as `Label=entity` pairs separated by commas |
+| `HA_SWITCHES` | none | More switches to control from the dashboard: a JSON list with their order and what each needs, or `Label=entity` pairs separated by commas |
 | `HA_ENERGY_SENSORS` | `sensor.3d_printer_energy` | Energy sensors in kWh, comma separated, oldest first |
 | `INFLUXDB_URL` | `http://localhost:8086` | InfluxDB |
 | `INFLUXDB_TOKEN` | empty | An InfluxDB token that can read and write the bucket |
@@ -40,13 +40,29 @@ The names of the Home Assistant entities are settings (`HA_POWER_SENSOR`, `HA_PR
 
 ### More switches
 
-`HA_SWITCHES` adds switches to the Power & energy section of the dashboard, next to the printer's own. Each is a `Label=entity` pair, and pairs are separated by commas:
+`HA_SWITCHES` adds switches to the Power & energy section of the dashboard, next to the printer's own. It is a JSON list, in the order the dashboard shows them:
 
 ```
-HA_SWITCHES=Power strip=switch.main_power_strip,Raspberry Pi=switch.pi_outlet,Filament dryer=switch.dryer_outlet
+HA_SWITCHES='[
+  {"label": "Power strip", "entity": "switch.main_power_strip"},
+  {"label": "Raspberry Pi", "entity": "switch.pi_outlet", "requires": "Power strip"},
+  {"label": "Printer power", "printer": true, "requires": "Raspberry Pi"},
+  {"label": "Filament dryer", "entity": "switch.dryer_outlet", "requires": "Power strip"}
+]'
 ```
 
-The entity can be any switch, light or input_boolean: Hoard turns it on and off through Home Assistant's `homeassistant.turn_on` and `turn_off`. The label is what the dashboard shows, and it also becomes the key in the API (`/api/control/switches/<key>/on`), in lowercase with dashes. A switch that Home Assistant cannot reach is shown disabled, the printer power switch too. Turning a switch off asks first, and warns when a print is running (the printer power switch does the same), because cutting the Raspberry Pi or the power strip during a print ruins it. The switches show on the desktop dashboard; the phone layout has no power section.
+| Field | Meaning |
+|---|---|
+| `label` | What the dashboard shows. It also becomes the key in the API (`/api/control/switches/<key>/on`), in lowercase with dashes |
+| `entity` | The Home Assistant entity: any switch, light or input_boolean. Hoard turns it on and off through `homeassistant.turn_on` and `turn_off` |
+| `printer` | `true` places the printer's own switch (`HA_POWER_SWITCH`) in the list; it needs no `entity`. Without such an entry the printer power comes first |
+| `requires` | The label of a switch that must be on before this one can be switched on |
+
+A switch whose required switch is not on shows off, cannot be pressed and says what it needs, for example "needs Raspberry Pi"; the API refuses to switch it on with a 409. Switching a switch off first switches off the switches that need it and are on, the deepest first: switching off the power strip above turns off the printer power, then the Raspberry Pi, then the strip. The question before it names them. If one of them does not switch off, the rest stays on. A label in `requires` that is not in the list is ignored, and so is a `requires` that would make switches need each other in a circle.
+
+The older form, `Label=entity` pairs separated by commas (`HA_SWITCHES=Power strip=switch.main_power_strip,Raspberry Pi=switch.pi_outlet`), still works: the printer power comes first and no switch needs another.
+
+A switch that Home Assistant cannot reach is shown disabled, the printer power switch too. Turning a switch off asks first, and warns when a print is running, because cutting the Raspberry Pi or the power strip during a print ruins it. The dashboard reads the states of the switches every ten seconds and two seconds after a change; the printer power also follows the power events. The switches show on the desktop and the phone dashboard.
 
 `HA_ENERGY_SENSORS` takes several sensors, separated by commas and oldest first. A plug that was replaced or renamed keeps its old sensor in the list: for a print, Hoard uses the first sensor that has data around the print's start and end. A sensor must be a total energy counter that increases (kWh) with long-term statistics enabled.
 
