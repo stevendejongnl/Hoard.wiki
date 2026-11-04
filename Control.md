@@ -32,10 +32,20 @@ The layout is kept on the server, once for the desktop and once for the phone, s
 
 The button in the header of the Camera card shows the camera large, with the move pad and the Z babystep next to it. Use it to line up the head, or to babystep Z while the first layer goes down. The Z babystep works during a print; the move pad does not. Escape closes it.
 
+## The Klipper banner
+
+While Klipper is not ready (shutdown, error, starting, or not connected to Moonraker), a slim strip appears under the top bar on every page. It shows the state and the first line of Klipper's message. Press it to read the whole message and to download `klippy.log` and `moonraker.log`. The buttons **Restart Klipper** and **Firmware restart** send the restart to the printer. The strip checks every 5 seconds and goes away by itself once Klipper is ready.
+
+It stays away when the printer host cannot be reached, because then the printer is most likely switched off.
+
+## Link to Fluidd or Mainsail
+
+When the printer host has Fluidd or Mainsail installed (Moonraker lists it in its update manager), the top bar shows a small link to it, opening in a new tab. It points to the printer host's own address on the default web port. A client that is served on another port is linked at the wrong address; that is not handled yet. Without a client there is no link. The link is not shown on a phone.
+
 ## An assistant controlling the printer
 
 Tools for moving and heating the printer (move, home, extrude, temperature, speed, flow, fan, babystep, macro, gcode, calibrate and probe) are also MCP tools. A client has to be allowed first, by you, on the page. See [MCP server](MCP).
 
 ## What has been checked
 
-The commands, the lock and the cards are covered by automated tests with a fake printer. The page was drawn in a browser against made-up printer data, on a desktop and a phone size. It has not been run against a real printer yet, so the G-code it sends (for example `TESTZ`, `SET_GCODE_OFFSET` and `SET_HEATER_TEMPERATURE`) has not been seen to work on one. The Control page is not part of the pixel parity check with the design yet.
+The commands, the lock and the cards are covered by automated tests with a fake printer. The page was drawn in a browser against made-up printer data, on a desktop and a phone size. It has not been run against a real printer yet, so the G-code it sends (for example `TESTZ`, `SET_GCODE_OFFSET` and `SET_HEATER_TEMPERATURE`) has not been seen to work on one. The Control page and the Klipper banner are not part of the pixel parity check with the design yet, and the banner has no board in the design.

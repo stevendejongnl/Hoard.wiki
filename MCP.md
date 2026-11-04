@@ -24,7 +24,7 @@ A tool that is above the scope of a client is not listed for it, and a call is r
 
 There is one tool for every operation of the API (78 at the time of writing, and `request_control_access`), made from its OpenAPI description, so a new route becomes a tool without more work. Not offered: streams and binary files (the event stream, the webcam stream and snapshot, thumbnails, downloads, the stored cover image) and uploads. An image or a file therefore reaches a project in two steps: it is put in the printer's gcodes folder first, and then `set_project_cover` or `import_printer_file` names it. `set_project_cover` also takes the address of an image, such as the print photo of a job, instead of a file name.
 
-Tools that cancel a print, stop the printer, restart the firmware, cut power or delete need the argument `confirm: true`. Without it nothing happens and the client is told why, so the client has to say what will happen before it goes ahead.
+Tools that cancel a print, stop the printer, restart Klipper or its firmware, cut power or delete need the argument `confirm: true`. Without it nothing happens and the client is told why, so the client has to say what will happen before it goes ahead.
 
 ## Moving and heating the printer needs your approval
 
