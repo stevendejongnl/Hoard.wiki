@@ -13,6 +13,8 @@ While the printer prints, Hoard asks a detector about the camera image every few
 
 It raises one alert per print. A detector that is down is shown as unavailable and never counts as a failure.
 
+![The dashboard while a print looks failed: the banner above the page and the strip under the camera](https://raw.githubusercontent.com/stevendejongnl/Hoard/main/docs/screenshots/dashboard-alert.png)
+
 ## The detector
 
 Hoard asks a detector that you run yourself. Choose it with `DETECTOR_BACKEND`:
@@ -32,16 +34,18 @@ Hoard asks a detector that you run yourself. Choose it with `DETECTOR_BACKEND`:
 There is no current published image, so you build it from Obico's source at a pinned commit:
 
 1. `k8s/optional/build-ml-api.sh` builds the image and pushes nothing. Push it yourself, to a private package.
-2. `k8s/optional/ml-api.yaml` is a deployment, a service and a network policy that lets only Hoard in. `kubectl apply -f k8s/` does not include it.
+2. `k8s/optional/ml-api.yaml` is a deployment, a service and a network policy that lets only Hoard in. `kubectl apply -f k8s/` does not include it. A private package needs an image pull secret in the namespace; a public one does not.
 3. Give the Hoard deployment `DETECTOR_URL=http://ml-api:3333`.
 
 `ml_api` fetches the camera image itself, from `DETECTOR_SNAPSHOT_URL`. The default is Hoard's own in-cluster address (`http://hoard/api/webcams/0/snapshot`), because the public address asks for a login. `ml_api` waits only 0.1 seconds to connect to that address, so it has to be close.
 
-What was measured with the real container, on a desktop computer: it needs about 5.5 seconds of CPU time per image and 371 MiB of memory once the model is loaded. **Not measured:** how it behaves in the cluster, on a node with less CPU, or the connect time to the snapshot address from inside it.
+What was measured with the real container: on a desktop computer it needs about 5.5 seconds of CPU time per image and 371 MiB of memory once the model is loaded. In a small cluster it took 6.4 to 7.3 seconds per image (9.5 for the first), 295 MiB, and the connect time from the Hoard pod to the snapshot address and to `ml_api` was 0.05 seconds. The network policy kept another pod out and let Hoard in. **Not measured:** a real failed print, and how many false alarms it gives over a full print.
 
 ## Settings
 
 The detector and its secrets are environment variables (see [Configuration](Configuration)). The rest can be changed on the System page, under **Failure detection**, while Hoard runs:
+
+![The failure detection settings on the System page](https://raw.githubusercontent.com/stevendejongnl/Hoard/main/docs/screenshots/detection-settings.png)
 
 | Setting | Default | What |
 |---|---|---|
@@ -56,6 +60,8 @@ Nothing about the limit was tuned on real prints. Obico's model scores every box
 ## The Detections page
 
 `/detections`, reached from the strip under the camera, from the System page or from the push notification. One row per alert: its image with a box where the detector saw a failure, the print, the time, the score and the verdict buttons. Pressing the active button takes the verdict back. Filter by verdict, or select rows and label them at once.
+
+![The Detections page: one row per alert, with its image, the score and the verdict buttons](https://raw.githubusercontent.com/stevendejongnl/Hoard/main/docs/screenshots/detections.png)
 
 Your verdicts have two uses:
 

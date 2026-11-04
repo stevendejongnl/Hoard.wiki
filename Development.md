@@ -43,7 +43,7 @@ Test first: a commit with a failing test, then the commit that makes it pass. De
 
 The phone dashboard continues below the fold, so `frontend/parity/scrolled_screens.py` also compares it at fixed scroll positions. The tap target check covers those positions too.
 
-The sample data is in `frontend/parity/fixture_data.py`. The same data makes the screenshots of the README: `python3 -m frontend.parity.take_screenshots`.
+The sample data is in `frontend/parity/fixture_data.py`. The same data makes the screenshots of the README: `python3 -m frontend.parity.take_screenshots`. The screens of failure detection use their own sample data, a detector that found a failed print, in `frontend/parity/detection_fixture.py`.
 
 It needs Python 3 with Playwright (and its Chromium) and Pillow. `frontend/parity/README.md` has the details.
 
