@@ -1,0 +1,41 @@
+# Control
+
+The Control page moves, heats and tunes the printer, in the way Fluidd and Mainsail do. It is a list on the left and a grid of cards, and the cards can be arranged.
+
+## The cards
+
+| Card | What it does |
+|---|---|
+| Camera | The live camera. The button in its header opens the camera on a screen of its own |
+| Move and home | Moves the head in steps of 0.1, 1, 10 or 50 mm, homes all axes or one, switches the motors off, shows the position |
+| Temperatures | Reads the nozzle and the bed, sets their targets, and presets for PLA, PETG and ABS that set both. Cool down sets both to 0 |
+| Extruder | Extrudes or retracts a length at a speed, and loads or unloads filament with the macros `LOAD_FILAMENT` and `UNLOAD_FILAMENT`, if the printer has them |
+| Speed, flow and fans | Sliders for the speed factor, the flow factor and every fan, and the Z offset in steps of 0.01, 0.05 or 0.1 mm |
+| Bed mesh | The heights of the mesh the printer holds, as a grid |
+| Calibration | Bed mesh calibration, screws tilt adjust with what to turn each screw, and a manual probe with up, down, accept and abort |
+| Macros | One button for every macro of the printer, except those whose name starts with an underscore |
+| Console | The last lines of the printer's console, and a field to send a line of G-code |
+
+The list on the left shows everything, one group (Move, Heat or Tools) when you press its heading, or one card when you press its name. On a phone the list is a row of filters.
+
+## While a print runs
+
+The server decides what is allowed, not only the page. While the printer prints or is paused, moving, homing, the extruder, macros, the console and calibration are refused. Temperatures, speed, flow, fans and the Z offset stay available, because they are what you change during a print. A printer that cannot say what it is doing counts as not safe: nothing moves on a guess.
+
+## Arranging the cards
+
+Press **Edit layout**. Every card gets a bar with a handle to drag it, the keys 1, 2 and 3 for the number of columns it spans, an arrow up and an arrow down, and a button to hide it. Hidden cards wait in a tray and come back at the end. **Reset layout** goes back to the default. There is no Save button: a change is saved by itself after a short pause.
+
+The layout is kept on the server, once for the desktop and once for the phone, so every browser shows the same.
+
+## The camera on a screen of its own
+
+The button in the header of the Camera card shows the camera large, with the move pad and the Z babystep next to it. Use it to line up the head, or to babystep Z while the first layer goes down. The Z babystep works during a print; the move pad does not. Escape closes it.
+
+## An assistant controlling the printer
+
+Tools for moving and heating the printer (move, home, extrude, temperature, speed, flow, fan, babystep, macro, gcode, calibrate and probe) are also MCP tools. A client has to be allowed first, by you, on the page. See [MCP server](MCP).
+
+## What has been checked
+
+The commands, the lock and the cards are covered by automated tests with a fake printer. The page was drawn in a browser against made-up printer data, on a desktop and a phone size. It has not been run against a real printer yet, so the G-code it sends (for example `TESTZ`, `SET_GCODE_OFFSET` and `SET_HEATER_TEMPERATURE`) has not been seen to work on one. The Control page is not part of the pixel parity check with the design yet.

@@ -22,9 +22,21 @@ A tool that is above the scope of a client is not listed for it, and a call is r
 
 ## What the tools are
 
-There is one tool for every operation of the API (54 at the time of writing), made from its OpenAPI description, so a new route becomes a tool without more work. Not offered: streams and binary files (the event stream, the webcam stream and snapshot, thumbnails, downloads, the stored cover image) and uploads. An image or a file therefore reaches a project in two steps: it is put in the printer's gcodes folder first, and then `set_project_cover` or `import_printer_file` names it. `set_project_cover` also takes the address of an image, such as the print photo of a job, instead of a file name.
+There is one tool for every operation of the API (78 at the time of writing, and `request_control_access`), made from its OpenAPI description, so a new route becomes a tool without more work. Not offered: streams and binary files (the event stream, the webcam stream and snapshot, thumbnails, downloads, the stored cover image) and uploads. An image or a file therefore reaches a project in two steps: it is put in the printer's gcodes folder first, and then `set_project_cover` or `import_printer_file` names it. `set_project_cover` also takes the address of an image, such as the print photo of a job, instead of a file name.
 
 Tools that cancel a print, stop the printer, restart the firmware, cut power or delete need the argument `confirm: true`. Without it nothing happens and the client is told why, so the client has to say what will happen before it goes ahead.
+
+## Moving and heating the printer needs your approval
+
+A token is not enough to move or heat the printer. These tools are refused until you have allowed the client: `move`, `home`, `extrude`, `temperature`, `speed`, `flow`, `fan`, `babystep`, `macro`, `gcode`, `calibrate` and `probe`.
+
+1. The client calls `request_control_access`, with a reason. Only a client with the `control` scope has it.
+2. A popup appears on every open Hoard page: who asks, and the reason they gave, as plain text. You press **Allow for 30 minutes** or **Deny**. A request that nobody answers ends after 5 minutes.
+3. While the access lasts, a bar on every page shows who has it and how long is left, with **Take back**. When the time is up the access ends by itself.
+
+The access belongs to one client (one token) and is kept in memory, so restarting Hoard ends all of it. Pause, resume, cancel and emergency stop are never held back, and neither are the tools that only read. Starting a print, power and the switches do not need this approval yet. The routes that the page uses to allow, deny and take back are not tools, so a client cannot approve itself. The lock while printing (see [Control](Control)) applies to these tools as well.
+
+Checked with automated tests. Not tried with a real client against a real printer.
 
 ## Connect a client
 
