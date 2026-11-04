@@ -43,7 +43,7 @@ What was measured with the real container: on a desktop computer it needs about 
 
 ## Settings
 
-The detector and its secrets are environment variables (see [Configuration](Configuration)). The rest can be changed on the System page, on the **Failure detection** page, while Hoard runs:
+The detector and its secrets are environment variables (see [Configuration](Configuration)). The rest can be changed on the System page, on the **Failure detection** page, while Hoard runs. A change is saved by itself after a short pause, and the page says Saved:
 
 ![The failure detection settings on the System page](https://raw.githubusercontent.com/stevendejongnl/Hoard/main/docs/screenshots/detection-settings.png)
 
@@ -65,7 +65,7 @@ Nothing about the limit was tuned on real prints. Obico's model scores every box
 
 Your verdicts have two uses:
 
-- **A suggested limit.** With at least three labelled alerts and some false alarms, the System page suggests a limit just above the false alarms, or between them and the real failures. **Use** fills it in; you still save it. Hoard never changes the limit itself.
+- **A suggested limit.** With at least three labelled alerts and some false alarms, the System page suggests a limit just above the false alarms, or between them and the real failures. **Use** fills it in and saves it. Hoard never changes the limit itself.
 - **A dataset.** `GET /api/detection/dataset` downloads a zip with `labels.csv` and the images of the labelled alerts (a real alert is `failure`, a false alarm is `good`). It is your own data, for training a detector of your own.
 
 ## Measuring a detector
