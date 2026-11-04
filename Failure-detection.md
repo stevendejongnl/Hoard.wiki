@@ -43,7 +43,7 @@ What was measured with the real container: on a desktop computer it needs about 
 
 ## Settings
 
-The detector and its secrets are environment variables (see [Configuration](Configuration)). The rest can be changed on the System page, under **Failure detection**, while Hoard runs:
+The detector and its secrets are environment variables (see [Configuration](Configuration)). The rest can be changed on the System page, on the **Detection** tab, while Hoard runs:
 
 ![The failure detection settings on the System page](https://raw.githubusercontent.com/stevendejongnl/Hoard/main/docs/screenshots/detection-settings.png)
 
