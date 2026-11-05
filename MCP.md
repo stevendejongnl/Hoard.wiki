@@ -30,10 +30,10 @@ Tools that cancel a print, stop the printer, restart Klipper or its firmware, cu
 
 A token is not enough to move or heat the printer, to start a print or to put a file on it. These tools are refused until you have allowed the client: `move`, `home`, `extrude`, `temperature`, `speed`, `flow`, `fan`, `babystep`, `macro`, `gcode`, `calibrate`, `probe`, `start_print` and `upload_gcode`.
 
-1. The client calls `request_control_access`, with a reason. Only a client with the `control` scope has it.
-2. A popup appears on every open Hoard page: who asks, and the reason they gave, as plain text. You press **Allow for 30 minutes** or **Deny**. A request that nobody answers ends after 5 minutes.
+1. The client calls `request_control_access`, with a reason. Only a client with the `control` scope has it. The call waits for your answer, for up to 30 seconds, and returns it: allowed (for 30 minutes), denied, or nobody answered. So you do not have to tell the assistant in the chat.
+2. A popup appears on every open Hoard page: who asks, and the reason they gave, as plain text. You press **Allow for 30 minutes** or **Deny**. A request that nobody answers ends after 30 seconds, and the popup goes away with it.
 
-Until then the refusal says where the request stands, so the assistant does not guess: no request yet, a request that is waiting (do not send another), denied or taken back (do not ask again unless you ask it to), or ended after the 30 minutes or after 5 minutes without an answer (ask again).
+Until then the refusal says where the request stands, so the assistant does not guess: no request yet, a request that is waiting (do not send another), denied or taken back (do not ask again unless you ask it to), or ended after the 30 minutes or after 30 seconds without an answer (ask again).
 3. While the access lasts, a bar on every page shows who has it and how long is left, with **Take back**. When the time is up the access ends by itself.
 
 The access belongs to one session of one client: a second chat that uses the same token has to ask for itself, and the popup names the session (the token name and the first characters of the session). A client that does not send the session of the MCP specification is known by its token name alone, so everything with that token shares one grant; give such a client its own token. The access is kept in memory, so restarting Hoard ends all of it. Pause, resume, cancel and emergency stop are never held back, and neither are the tools that only read. Power and the switches do not need this approval yet. The routes that the page uses to allow, deny and take back are not tools, so a client cannot approve itself. The lock while printing (see [Control](Control)) applies to these tools as well.
