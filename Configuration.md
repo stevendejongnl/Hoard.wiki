@@ -91,6 +91,7 @@ Hoard switches the printer's power off when the printer has been idle for a set 
 - Only the printer's own switch (`HA_POWER_SWITCH`, or the entry with `"printer": true`) is cut. A switch that it needs, such as the Raspberry Pi, stays on.
 - A printer that is off is not running Klipper, so Hoard does not report the Klipper and board faults ("Lost communication with MCU") while the switch reads off, and for a minute after Hoard itself cut the power.
 - When the switch goes from off to on, by Hoard, the wall or Home Assistant, Hoard restarts the firmware once if Klipper is shut down and waits for it to be ready. No firmware restart by hand is needed.
+- Starting a print (`POST /api/control/print`, also the MCP tool `start_print`) while the printer switch reads off switches the power on first and waits until Klipper is ready, up to about 90 seconds. If Klipper does not get ready, the print is not started and the answer is a 502.
 - If a Home Assistant automation switches the printer off as well, remove it: two things then decide when the power goes.
 
 On the dashboard, the line "Off at 17:42 (in 24 min)" with **Keep on 1 h** and **Cancel** shows under the printer power while a power-off is waiting, and nothing shows when it is not. The idle time and the on/off setting are only in the API and the MCP tools for now. A switch's `description` is the tooltip of its label.
