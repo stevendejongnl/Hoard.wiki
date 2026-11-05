@@ -80,3 +80,16 @@ Hoard reads the price from `HA_PRICE_SENSOR` and writes it to InfluxDB as `elect
 ## Web push
 
 Generate a VAPID key pair and put it in the three variables above. One way is `npx web-push generate-vapid-keys`; this page's author has not run that command for this guide. The browser asks for permission when you press the bell.
+
+## Automatic power-off
+
+Hoard switches the printer's power off when the printer has been idle for a set time: no print running or paused, and the nozzle and the bed below 45 °C. The time is 30 minutes by default; set it between 1 minute and 24 hours, or switch the automatic power-off off, with `PUT /api/control/auto-power-off` (`{"enabled": false}` or `{"idle_minutes": 45}`). The setting is kept in Hoard's database.
+
+- `GET /api/control/auto-power-off` shows the setting and `off_at`, the time (Unix seconds) at which the power will go off, or `null` when it will not.
+- `POST /api/control/auto-power-off/postpone` with `{"minutes": 60}` keeps the power on for that long. `POST /api/control/auto-power-off/cancel` keeps it on until the printer has been busy again.
+- Only the printer's own switch (`HA_POWER_SWITCH`, or the entry with `"printer": true`) is cut. A switch that it needs, such as the Raspberry Pi, stays on.
+- A printer that is off is not running Klipper, so Hoard does not report the Klipper and board faults ("Lost communication with MCU") while the switch reads off, and for a minute after Hoard itself cut the power.
+- When the switch goes from off to on, by Hoard, the wall or Home Assistant, Hoard restarts the firmware once if Klipper is shut down and waits for it to be ready. No firmware restart by hand is needed.
+- If a Home Assistant automation switches the printer off as well, remove it: two things then decide when the power goes.
+
+The dashboard control for the time and for postponing is not there yet; the routes are.
