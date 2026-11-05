@@ -28,7 +28,7 @@ Tools that cancel a print, stop the printer, restart Klipper or its firmware, cu
 
 ## Moving and heating the printer needs your approval
 
-A token is not enough to move or heat the printer, to start a print or to put a file on it. These tools are refused until you have allowed the client: `move`, `home`, `extrude`, `temperature`, `speed`, `flow`, `fan`, `babystep`, `macro`, `gcode`, `calibrate`, `probe`, `start_print`, `upload_gcode` and `change_auto_power_off` (a short idle time would cut the power).
+A token is not enough to move or heat the printer, to start a print or to put a file on it. These tools are refused until you have allowed the client: `move`, `home`, `extrude`, `temperature`, `speed`, `flow`, `fan`, `babystep`, `macro`, `gcode`, `calibrate`, `probe`, `start_print`, `upload_gcode`, `change_auto_power_off` (a short idle time would cut the power), `power_off` and `switch_off`. The last two also need `confirm=true`.
 
 1. The client calls `request_control_access`, with a reason. Only a client with the `control` scope has it. The call waits for your answer, for up to 30 seconds, and returns it: allowed (for 30 minutes), denied, or nobody answered. So you do not have to tell the assistant in the chat.
 2. A popup appears on every open Hoard page: who asks, and the reason they gave, as plain text. You press **Allow for 30 minutes** or **Deny**. A request that nobody answers ends after 30 seconds, and the popup goes away with it.
