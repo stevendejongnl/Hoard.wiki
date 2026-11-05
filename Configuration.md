@@ -64,6 +64,7 @@ HA_SWITCHES='[
 | `entity` | The Home Assistant entity: any switch, light or input_boolean. Hoard turns it on and off through `homeassistant.turn_on` and `turn_off` |
 | `printer` | `true` places the printer's own switch (`HA_POWER_SWITCH`) in the list; it needs no `entity`. Without such an entry the printer power comes first |
 | `requires` | The label of a switch that must be on before this one can be switched on |
+| `description` | What the switch powers, in a sentence. It is shown with the switch in the list (`GET /api/control/switches`, also for an assistant that uses the MCP tools). The printer power has a default: "Powers the printer's boards: Klipper cannot connect to the MCU while it is off" |
 
 A switch whose required switch is not on shows off, cannot be pressed and says what it needs, for example "needs Raspberry Pi"; the API refuses to switch it on with a 409. Switching a switch off first switches off the switches that need it and are on, the deepest first: switching off the power strip above turns off the printer power, then the Raspberry Pi, then the strip. The question before it names them. If one of them does not switch off, the rest stays on. A label in `requires` that is not in the list is ignored, and so is a `requires` that would make switches need each other in a circle.
 
