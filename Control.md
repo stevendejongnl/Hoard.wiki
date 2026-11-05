@@ -13,14 +13,30 @@ The Control page moves, heats and tunes the printer, in the way Fluidd and Mains
 | Speed, flow and fans | Sliders for the speed factor, the flow factor and every fan, and the Z offset in steps of 0.01, 0.05 or 0.1 mm |
 | Bed mesh | The heights of the mesh the printer holds, as a grid. When no mesh is loaded it says so; Klipper keeps saved meshes, but loads none after a restart until a macro loads one |
 | Calibration | Bed mesh calibration, screws tilt adjust with what to turn each screw, and a manual probe with up, down, accept and abort |
-| Macros | One button for every macro of the printer, except those whose name starts with an underscore |
-| Console | The last lines of the printer's console, and a field to send a line of G-code |
+| Macros | A row for every macro of the printer with what it does and a Run button, grouped in the categories you made in Fluidd. Macros whose name starts with an underscore, and macros hidden in Fluidd, are left out. Macros that are in no category come last, under Other |
+| Console | The last 300 lines of the printer's console with their time, and a field to send a line of G-code. See below |
 
 The list on the left shows everything, one group (Move, Heat or Tools) when you press its heading, or one card when you press its name. On a phone the list is a row of filters.
 
 ## A bed mesh for every print
 
 Klipper does not load a saved mesh by itself. A common set-up is to load it in the start G-code, but a single mesh goes stale and does not fit every bed temperature. An alternative is a saved mesh per bed temperature (`mesh_60`, `mesh_70`), loaded by the start macro to match the print, followed by a probe of only the print area (`BED_MESH_CALIBRATE ADAPTIVE=1`). That needs `[exclude_object]` in `printer.cfg` and objects labelled in the slicer. The macros are written down, but have not been run on a printer yet.
+
+## The console
+
+Commands are marked with `$`, errors (`!!`) are red and notes of Klipper (`//`) are dim. The card reads the printer again every 3 seconds.
+
+- **Search** keeps the lines that contain the text, in any case.
+- **Hide temperatures** hides the reports the printer sends while it heats (`B:53.5 /60.0 T0:20.6 /0.0`). It is on at first, because a heating bed floods the log.
+- **Follow** keeps the log at its end. Scrolling up stops it, scrolling back down, or pressing Follow, starts it again.
+- **Copy** puts the lines you see on the clipboard, with their time.
+- **Clear** empties the view, not the printer's history. Lines that come later show up, and **Show all** brings the old ones back.
+
+Search, filter, follow, copy and clear also work while a print runs. Only sending a line is locked.
+
+## Macros
+
+Hoard reads the categories from the settings of Fluidd (the Macros settings page, stored in the printer's database) and the description from the `description:` of the macro in the printer config. A description that is the default "G-Code macro" is not shown. Without Fluidd, or when its settings cannot be read, all macros are listed without a heading. Changing the categories is done in Fluidd.
 
 ## While a print runs
 
