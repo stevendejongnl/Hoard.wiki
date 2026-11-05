@@ -9,7 +9,7 @@ The Control page moves, heats and tunes the printer, in the way Fluidd and Mains
 | Camera | The live camera. The button in its header opens the camera on a screen of its own |
 | Move and home | Moves the head in steps of 0.1, 1, 10 or 50 mm, homes all axes or one, switches the motors off, shows the position |
 | Temperatures | Reads the nozzle and the bed, sets their targets, and presets for PLA, PETG and ABS that set both. Cool down sets both to 0 |
-| Extruder | Extrudes or retracts a length at a speed, and loads or unloads filament with the macros `LOAD_FILAMENT` and `UNLOAD_FILAMENT`, if the printer has them |
+| Extruder | Extrudes or retracts a length at a speed. Loading and unloading filament is extruding and retracting a length |
 | Speed, flow and fans | Sliders for the speed factor, the flow factor and every fan, and the Z offset in steps of 0.01, 0.05 or 0.1 mm |
 | Bed mesh | The heights of the mesh the printer holds, as a grid. When no mesh is loaded it says so; Klipper keeps saved meshes, but loads none after a restart until a macro loads one |
 | Calibration | Bed mesh calibration, screws tilt adjust with what to turn each screw, and a manual probe with up, down, accept and abort |
