@@ -93,4 +93,4 @@ Hoard switches the printer's power off when the printer has been idle for a set 
 - When the switch goes from off to on, by Hoard, the wall or Home Assistant, Hoard restarts the firmware once if Klipper is shut down and waits for it to be ready. No firmware restart by hand is needed.
 - If a Home Assistant automation switches the printer off as well, remove it: two things then decide when the power goes.
 
-The dashboard control for the time and for postponing is not there yet; the routes are.
+On the dashboard, the line "Off at 17:42 (in 24 min)" with **Keep on 1 h** and **Cancel** shows under the printer power while a power-off is waiting, and nothing shows when it is not. The idle time and the on/off setting are only in the API and the MCP tools for now. A switch's `description` is the tooltip of its label.
