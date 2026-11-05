@@ -52,6 +52,21 @@ The layout is kept on the server, once for the desktop and once for the phone, s
 
 The button in the header of the Camera card shows the camera large, with the move pad and the Z babystep next to it. Use it to line up the head, or to babystep Z while the first layer goes down. The Z babystep works during a print; the move pad does not. Escape closes it.
 
+## Camera buttons and the view
+
+The camera shows its **frame rate as Hoard measures it**, for example `13 fps · target 15`. Hoard counts the frames that arrive from the camera while a picture is open and updates the number every few seconds. Before the first measurement, and when nobody has a picture open, it shows the target from the camera settings, as before. A measured rate far below the target (under 70 %) is red, with the text "The camera sends fewer frames than its target" as the tooltip.
+
+The buttons on the picture are:
+
+| Button | What it does |
+|---|---|
+| Open camera fullscreen | Shows the picture alone, fullscreen; Escape leaves it. The Control card has a second fullscreen button in its header: that one opens the camera with the move pad |
+| Save snapshot | Saves a JPEG named after the camera and the time, for example `Enclosure-2026-11-05-18-50-36.jpg`, with the same turns and flips as the picture on the screen |
+| Switch camera | Only when the printer has more than one camera |
+| Camera view | Opens a small menu |
+
+The **Camera view** menu has **Fit** (the whole picture, with empty space around it, as before), **Fill** (covers the section and crops the edges) and **Stretch** (fills the section and distorts the picture), then **Rotate** (a quarter turn each time) and **Flip H** and **Flip V**. The turns and flips come on top of the rotation and flip in the Moonraker webcam settings, and a quarter turn swaps width and height. The choice is kept per camera in the browser, and it applies in the card, on the camera screen of its own and in fullscreen. Escape closes the menu.
+
 ## The Klipper banner
 
 While Klipper is not ready (shutdown, error, starting, or not connected to Moonraker), a slim strip appears under the top bar on every page. It shows the state and the first line of Klipper's message. Press it to read the whole message and to download `klippy.log` and `moonraker.log`. The buttons **Restart Klipper** and **Firmware restart** send the restart to the printer. The strip checks every 5 seconds and goes away by itself once Klipper is ready.
