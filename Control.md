@@ -12,11 +12,21 @@ The Control page moves, heats and tunes the printer, in the way Fluidd and Mains
 | Extruder | Extrudes or retracts a length at a speed. Loading and unloading filament is extruding and retracting a length |
 | Speed, flow and fans | Sliders for the speed factor, the flow factor and every fan, and the Z offset in steps of 0.01, 0.05 or 0.1 mm |
 | Bed mesh | The heights of the mesh the printer holds, as a grid. When no mesh is loaded it says so; Klipper keeps saved meshes, but loads none after a restart until a macro loads one |
-| Calibration | Bed mesh calibration, screws tilt adjust with what to turn each screw, a manual probe with up, down, accept and abort, and Save config, which writes what a calibration found to the printer's config (see below) |
+| Calibration | Bed mesh calibration, screws tilt adjust with what to turn each screw, a manual probe with up, down, accept and abort, Calibrate probe offset (a guided measuring, see below), and Save config, which writes what a calibration found to the printer's config (see below) |
 | Macros | A row for every macro of the printer with what it does and a Run button, grouped in the categories you made in Fluidd. Macros whose name starts with an underscore, and macros hidden in Fluidd, are left out. Macros that are in no category come last, under Other |
 | Console | The last 300 lines of the printer's console with their time, and a field to send a line of G-code. See below |
 
 The list on the left shows everything, one group (Move, Heat or Tools) when you press its heading, or one card when you press its name. On a phone the list is a row of filters.
+
+## Calibrating the probe offset
+
+The probe offset is the distance between the probe and the nozzle: the `z_offset` of the probe in the printer's config. **Calibrate probe offset** in the Calibration card opens a window with one step per screen:
+
+1. **Prepare.** It checks that the printer is idle, that the nozzle is cool and that the printer is homed (it homes first when it is not). It shows two values apart: the probe offset from the config, and the G-code offset of the babysteps, which is temporary and is gone after a restart. You need a sheet of paper.
+2. **Measure.** It starts the probe calibration and shows the height of the nozzle above the bed, with the camera next to the keys. Raise or lower the nozzle in steps of 1, 0.1 and 0.05 mm until the paper drags a little when you pull it, then accept. Abort keeps the old offset.
+3. **Review.** It shows the old and the new offset and the change, and says that the new value is not saved yet. **Continue to save** opens the save dialog (see below). **Measure again** starts over. **Not now** closes the window; the new value stays pending until Klipper restarts.
+
+When you found the right height with a babystep, **Apply the babystep to the probe offset** (in the first step) or **Save Z offset to config** (in the camera view) applies it to the probe offset and goes on to the save dialog. Both are refused while the printer prints or is paused. This was tested with a fake printer and drawn in a browser against made-up printer data; it has not been run against a real printer yet.
 
 ## Saving the config
 
