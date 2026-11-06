@@ -12,11 +12,22 @@ The Control page moves, heats and tunes the printer, in the way Fluidd and Mains
 | Extruder | Extrudes or retracts a length at a speed. Loading and unloading filament is extruding and retracting a length |
 | Speed, flow and fans | Sliders for the speed factor, the flow factor and every fan, and the Z offset in steps of 0.01, 0.05 or 0.1 mm |
 | Bed mesh | The heights of the mesh the printer holds, as a grid. When no mesh is loaded it says so; Klipper keeps saved meshes, but loads none after a restart until a macro loads one |
-| Calibration | Bed mesh calibration, screws tilt adjust with what to turn each screw, and a manual probe with up, down, accept and abort |
+| Calibration | Bed mesh calibration, screws tilt adjust with what to turn each screw, a manual probe with up, down, accept and abort, and Save config, which writes what a calibration found to the printer's config (see below) |
 | Macros | A row for every macro of the printer with what it does and a Run button, grouped in the categories you made in Fluidd. Macros whose name starts with an underscore, and macros hidden in Fluidd, are left out. Macros that are in no category come last, under Other |
 | Console | The last 300 lines of the printer's console with their time, and a field to send a line of G-code. See below |
 
 The list on the left shows everything, one group (Move, Heat or Tools) when you press its heading, or one card when you press its name. On a phone the list is a row of filters.
+
+## Saving the config
+
+A calibration only lasts until Klipper restarts, unless it is saved to the printer's config. **Save config** in the Calibration card opens a window that does only this:
+
+1. It lists what waits to be saved, each value with the value the printer runs with now and the new one. When nothing waits, it says so and offers no button.
+2. It says that saving restarts Klipper: the printer is unavailable for a short time and the heaters switch off.
+3. The save button has to be held for one second, so a stray tap does nothing. With a keyboard, hold Space or Enter.
+4. It follows the restart: saved, restarting, waiting for Klipper. It is done when Klipper is ready. When Klipper does not come back within a minute, or shuts down, it shows what Klipper says and a **Firmware restart** button.
+
+Saving is refused while the printer prints or is paused. A restart that Hoard starts is expected, so it is not recorded as a fault. An MCP client can do the same with `save_config`, which needs your approval and `confirm=true`. This was tested with a fake printer and drawn in a browser against made-up printer data; it has not been run against a real printer yet.
 
 ## A bed mesh for every print
 
