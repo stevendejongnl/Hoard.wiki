@@ -20,6 +20,8 @@ Settings come from environment variables, or from a `.env` file next to the app.
 | `DATABASE_PATH` | `/data/hoard.db` | The SQLite file |
 | `STATIC_DIR` | `static` | The built frontend (the image sets it) |
 | `UPLOADS_DIR` | `uploads` next to the database | Where uploaded project files go. By default it sits beside `DATABASE_PATH`, so it is on the same volume (`/data/uploads`) |
+| `MAX_UPLOAD_MEGABYTES` | `0` | The most that one G-code upload may be, in megabytes. `0` is no limit |
+| `UPLOAD_CHUNK_MEGABYTES` | `50` | The size of one part of a big G-code upload, from 1 to 90. A file bigger than one part is sent in parts, so that no request is bigger than a proxy allows (the Cloudflare free plan stops a request at 100 MB). The app reads the size from `/api/version`. Abandoned parts older than a day are removed at start and every hour |
 | `REDIS_URL` | `redis://localhost:6379` | Redis, which caches the lists |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | empty | The key pair for web push; without it the bell stays hidden |
 | `DETECTOR_BACKEND` | `obico` | What judges the camera image for [failure detection](Failure-detection): `obico`, `vision` or `chained`. Another value stops Hoard at startup |
