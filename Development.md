@@ -35,7 +35,7 @@ The lint limits are depth 2, one level of nested callbacks and 30 lines per func
 
 ## How code is written
 
-Test first: a commit with a failing test, then the commit that makes it pass. Dependencies are injected, so a test passes in a fake instead of patching a global: `install_services` in `app/services.py` builds the database, the cache and the other services once and keeps them on the app, and a test builds its own `Database` and gives it a fake cache. An architecture test checks that no route imports the database module. Names are whole words. Functions are short and flat, and return what their name says.
+Test first: a commit with a failing test, then the commit that makes it pass. Dependencies are injected, so a test passes in a fake instead of patching a global: `install_services` in `app/services.py` builds the database, the cache and the other services once from the settings that `create_app` made and keeps them on the app, and a test builds its own `Database` and gives it a fake cache. An architecture test checks that no route imports the database module. Names are whole words. Functions are short and flat, and return what their name says.
 
 ## The pixel comparison
 
