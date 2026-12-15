@@ -10,7 +10,7 @@ Every client has a name, a scope and its own token. The token is shown once; Hoa
 uv run python -m app.mcp.new_token claude control
 ```
 
-The command prints the token (give it to the client) and an entry `name:scope:hash`. Put the entry in `MCP_CLIENTS` in `.env`, or in the key `MCP_CLIENTS` of the cluster secret `hoard-secrets`, and restart. Several entries are separated by commas. **Removing an entry revokes that client.**
+The command prints the token (give it to the client) and an entry `name:scope:hash`. Put the entry in `MCP_CLIENTS` in `.env`, or in the key `MCP_CLIENTS` of the cluster secret `hoard-secrets`, and restart. Several entries are separated by commas. If `MCP_CLIENTS` is not valid, every MCP request is refused with 503 and a line in the log. **Removing an entry revokes that client.**
 
 | Scope | May |
 |---|---|
