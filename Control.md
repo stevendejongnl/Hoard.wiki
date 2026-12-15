@@ -61,7 +61,7 @@ Hoard reads the categories from the settings of Fluidd (the Macros settings page
 
 ## While a print runs
 
-The server decides what is allowed, not only the page. While the printer prints or is paused, moving, homing, the extruder, macros, the console and calibration are refused. Temperatures, speed, flow, fans and the Z offset stay available, because they are what you change during a print. A printer that cannot say what it is doing counts as not safe: nothing moves on a guess.
+The server decides what is allowed, not only the page. While the printer prints or is paused, moving, homing, the extruder, macros, the console and calibration are refused. Temperatures, speed, flow, fans and the Z offset stay available, because they are what you change during a print. A printer that cannot say what it is doing counts as not safe: nothing moves on a guess. When the printer does not report an object that the lock needs, the status and lock routes answer 502 with "The printer did not report ...".
 
 ## Arranging the cards
 

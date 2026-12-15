@@ -22,13 +22,13 @@ Settings come from environment variables, or from a `.env` file next to the app.
 | `UPLOADS_DIR` | `uploads` next to the database | Where uploaded project files go. By default it sits beside `DATABASE_PATH`, so it is on the same volume (`/data/uploads`) |
 | `REDIS_URL` | `redis://localhost:6379` | Redis, which caches the lists |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | empty | The key pair for web push; without it the bell stays hidden |
-| `DETECTOR_BACKEND` | `obico` | What judges the camera image for [failure detection](Failure-detection): `obico`, `vision` or `chained` |
+| `DETECTOR_BACKEND` | `obico` | What judges the camera image for [failure detection](Failure-detection): `obico`, `vision` or `chained`. Another value stops Hoard at startup |
 | `DETECTOR_URL` | empty | The address of Obico's `ml_api`. With `obico` and `chained`, detection stays off while it is empty |
 | `DETECTOR_TOKEN` | empty | The token of the detector, if it has one |
 | `DETECTOR_SNAPSHOT_URL` | `http://hoard/api/webcams/0/snapshot` | The address where the detector fetches the camera image: an address it can open without a login |
 | `VISION_API_KEY` | empty | The key of the vision model. With `vision` and `chained`, the camera image is sent to that service |
 | `VISION_MODEL`, `VISION_BASE_URL` | `claude-haiku-5-5`, `https://api.anthropic.com` | Which vision model, and where it is |
-| `CHAINED_LOW`, `CHAINED_HIGH` | `0.3`, `0.7` | With `chained`, the vision model judges the images that score between these |
+| `CHAINED_LOW`, `CHAINED_HIGH` | `0.3`, `0.7` | With `chained`, the vision model judges the images that score between these. `CHAINED_LOW` must be lower than `CHAINED_HIGH`, or Hoard stops at startup |
 | `MCP_CLIENTS` | empty | The clients of the [MCP server](MCP), as `name:scope:hash` entries separated by commas; empty means nobody can connect |
 | `VAPID_SUBJECT` | `mailto:admin@example.com` | A `mailto:` address you own, sent to the push service |
 
@@ -88,6 +88,7 @@ Hoard switches the printer's power off when the printer has been idle for a set 
 
 - `GET /api/control/auto-power-off` shows the setting and `off_at`, the time (Unix seconds) at which the power will go off, or `null` when it will not.
 - `POST /api/control/auto-power-off/postpone` with `{"minutes": 60}` keeps the power on for that long. `POST /api/control/auto-power-off/cancel` keeps it on until the printer has been busy again.
+- When the printer does not answer, its heaters count as unknown and the idle timer is held. The power does not go off while the printer cannot be read.
 - Only the printer's own switch (`HA_POWER_SWITCH`, or the entry with `"printer": true`) is cut. A switch that it needs, such as the Raspberry Pi, stays on.
 - A printer that is off is not running Klipper, so Hoard does not report the Klipper and board faults ("Lost communication with MCU") while the switch reads off, and for a minute after Hoard itself cut the power.
 - When the switch goes from off to on, by Hoard, the wall or Home Assistant, Hoard restarts the firmware once if Klipper is shut down and waits for it to be ready. No firmware restart by hand is needed.
