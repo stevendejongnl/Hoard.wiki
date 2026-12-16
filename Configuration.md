@@ -86,7 +86,7 @@ Generate a VAPID key pair and put it in the three variables above. One way is `n
 
 ## Automatic power-off
 
-Hoard switches the printer's power off when the printer has been idle for a set time: no print running or paused, and the nozzle and the bed below 45 °C. The time is 30 minutes by default; set it between 1 minute and 24 hours, or switch the automatic power-off off, with `PUT /api/control/auto-power-off` (`{"enabled": false}` or `{"idle_minutes": 45}`). The setting is kept in Hoard's database.
+Hoard switches the printer's power off when the printer has been idle for a set time: no print running or paused, and the nozzle and the bed below 45 °C. The time is 30 minutes by default; set it between 1 minute and 24 hours, or switch the automatic power-off off, with `PUT /api/control/auto-power-off` (`{"enabled": false}` or `{"idle_minutes": 45}`). The limits are in the OpenAPI schema (`minimum` 1, `maximum` 1440), so the MCP tool `change_auto_power_off` carries them too; a time outside them is a 422. The setting is kept in Hoard's database. If a stored time is out of range, `GET /api/control/auto-power-off` shows the defaults (on, 30 minutes) instead of failing.
 
 - `GET /api/control/auto-power-off` shows the setting and `off_at`, the time (Unix seconds) at which the power will go off, or `null` when it will not.
 - `POST /api/control/auto-power-off/postpone` with `{"minutes": 60}` keeps the power on for that long. `POST /api/control/auto-power-off/cancel` keeps it on until the printer has been busy again.
